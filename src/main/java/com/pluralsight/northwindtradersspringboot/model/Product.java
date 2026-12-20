@@ -1,7 +1,6 @@
 package com.pluralsight.northwindtradersspringboot.model;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.Audited;
 
 import java.math.BigDecimal;
 

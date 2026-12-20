@@ -3,9 +3,9 @@ package com.pluralsight.northwindtradersspringboot.service;
 import com.pluralsight.northwindtradersspringboot.model.Product;
 import com.pluralsight.northwindtradersspringboot.repository.ProductRepository;
 import jakarta.persistence.EntityNotFoundException;
-import org.springframework.http.HttpStatus;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -14,9 +14,12 @@ import java.util.List;
 @Service
 public class ProductService {
     private final ProductRepository productRepository;
+    private final DiscountService discountService;
 
-    public ProductService (ProductRepository productRepository) {
+    public ProductService (ProductRepository productRepository,
+                           StandardDiscountService discountService) {
         this.productRepository = productRepository;
+        this.discountService = discountService;
     }
 
     public List<Product> getAllProducts () {

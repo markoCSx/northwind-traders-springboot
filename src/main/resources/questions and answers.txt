@@ -1,0 +1,19 @@
+1. Why can't Spring find your controller, service, and repository anymore?
+    They share the same northwindtradersspringboot directory but main is now in a deeper directory,
+    so spring starts its scanning later
+2. Where does Spring start scanning for beans by default?
+    starting from the package that contains the @SpringBootApplication class
+3. Why did the application still start up without errors, even though none of your
+beans were loaded?
+    The absence of beans does not cause issues with Spring.
+
+1. Where did the bean names standardDiscountService and
+holidayDiscountService come from? You never chose them.
+
+2. ProductService asked for a DiscountService. Why can't Spring simply
+pick one?
+
+3. In Exercise 6, none of your beans were loaded and the application still started.
+Here, one dependency is ambiguous and it refuses to start at all. Why is this
+failure treated as more serious?
+
