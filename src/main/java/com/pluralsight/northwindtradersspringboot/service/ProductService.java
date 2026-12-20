@@ -50,5 +50,7 @@ public class ProductService {
         this.productRepository.delete(productById);
     }
 
-
+    public boolean existsByName(String name) {
+        return this.productRepository.findByNameContainingIgnoreCase(name);
+    }
 }

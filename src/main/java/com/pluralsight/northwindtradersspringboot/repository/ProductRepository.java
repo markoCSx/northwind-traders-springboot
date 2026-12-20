@@ -11,7 +11,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     List<Product> findByPriceBetween(BigDecimal priceBefore, BigDecimal priceAfter);
 
-    List<Product> findByNameContainingIgnoreCase(String name);
-
+    boolean findByNameContainingIgnoreCase(String name);
 
 }
