@@ -3,10 +3,13 @@ package com.pluralsight.northwindtradersspringboot.service;
 import com.pluralsight.northwindtradersspringboot.model.Product;
 import com.pluralsight.northwindtradersspringboot.repository.ProductRepository;
 import jakarta.persistence.EntityNotFoundException;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.util.List;
+
 
 @Service
 public class ProductService {
@@ -52,5 +55,28 @@ public class ProductService {
 
     public boolean existsByName(String name) {
         return this.productRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    public List<Product> findByCategoryContainingIgnoreCase (String category) {
+        List<Product> productsWithinCategory = this.productRepository.findAll().stream()
+                .filter(i -> i.getCategory().toLowerCase().contains(category))
+                .toList();
+
+        if (productsWithinCategory.isEmpty()) {
+            throw new EntityNotFoundException("ID not found");
+        }
+        return productsWithinCategory;
+    }
+
+    public List<Product> findByPriceBetween (BigDecimal minPrice, BigDecimal maxPrice) {
+        List<Product> productsWithinPrices = this.productRepository.findAll().stream()
+                .filter(i -> i.getPrice().compareTo(minPrice) >= 0)
+                .filter(i -> i.getPrice().compareTo(maxPrice) <= 0)
+                .toList();
+
+        if (productsWithinPrices.isEmpty()) {
+            throw new EntityNotFoundException("ID not found");
+        }
+        return productsWithinPrices;
     }
 }

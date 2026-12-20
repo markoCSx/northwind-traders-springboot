@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -22,8 +23,33 @@ public class ProductController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Product>> getAllProducts () {
-        List<Product> products = this.productService.getAllProducts();
+    public ResponseEntity<List<Product>> getAllProducts (
+            @RequestParam(name = "category", required = false) String category,
+            @RequestParam(name = "minPrice", required = false) BigDecimal minPrice,
+            @RequestParam(required = false) BigDecimal maxPrice
+    ) {
+        List<Product> products = null;
+        if (minPrice != null && maxPrice != null) {
+            try {
+                products = this.productService.findByPriceBetween(minPrice, maxPrice);
+            }
+            catch (EntityNotFoundException e) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+            }
+            return ResponseEntity.status(HttpStatus.OK).body(products);
+        }
+
+        if (category != null) {
+            try {
+                products = this.productService.findByCategoryContainingIgnoreCase(category);
+            }
+            catch (EntityNotFoundException e) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+            }
+            return ResponseEntity.status(HttpStatus.OK).body(products);
+        }
+
+        products = this.productService.getAllProducts();
         return ResponseEntity.status(HttpStatus.OK).body(products);
     }
 
@@ -81,6 +107,5 @@ public class ProductController {
 
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
-
 
 }
